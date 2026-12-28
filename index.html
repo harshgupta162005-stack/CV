@@ -680,6 +680,40 @@
     }
 
     /* Print / Save as PDF Styles */
+
+    /* Mobile layout hardening: prevent horizontal page overflow */
+    img, svg, video, canvas { max-width: 100%; }
+    body, main, section, .container, .hero-card, .hero-grid, .hero-grid > div,
+    .card, .contact-panel, .contact-item { min-width: 0; }
+    .hero-role, .hero-bio, .card p, .card li, .contact-item,
+    .status-pill { overflow-wrap: anywhere; word-break: normal; }
+
+    @media (max-width: 600px) {
+      html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+      .container { width: calc(100% - 28px); }
+      .hero { padding: 24px 0 24px; }
+      .hero-card { padding: 20px 16px; border-radius: 18px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .hero-grid > div { width: 100%; }
+      .hero-identity { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .avatar-wrap { width: 104px; height: 104px; }
+      .hero-identity > div:last-child { width: 100%; }
+      .status-pill { display: inline-flex; max-width: 100%; white-space: normal; font-size: .82rem; }
+      .hero h1 { font-size: clamp(1.85rem, 9vw, 2.35rem); }
+      .hero-role { font-size: .94rem; line-height: 1.5; }
+      .hero-bio { font-size: .95rem; line-height: 1.65; }
+      .hero-cta { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .hero-cta .btn { width: 100%; white-space: normal; text-align: center; }
+      .contact-panel { padding: 12px; }
+      .contact-item { padding: 9px; gap: 7px; }
+      .contact-left { flex: 1; }
+      .contact-left span, .contact-left a { white-space: normal; overflow-wrap: anywhere; }
+      .nav-inner { gap: 8px; }
+      .brand { min-width: 0; font-size: .88rem; }
+      .nav-actions { flex-shrink: 0; gap: 6px; }
+      .nav-actions .btn { padding: 8px 10px; font-size: .78rem; }
+    }
+
     @media print {
       body {
         background: #ffffff !important;
